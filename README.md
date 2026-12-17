@@ -3,13 +3,13 @@ This work is licensed under a [Creative Commons Attribution-NonCommercial-NoDeri
 [![CC BY-NC-ND 4.0][cc-by-nc-nd-image]][cc-by-nc-nd]
 -->
 
-# iPAS資安工程師中級 | 防護實務衝刺班 | 證照筆記 | Ver.20250808 [![Hits](https://hits.sh/github.com/heymrsalt/ipas-specialist-notes.svg)](https://hits.sh/github.com/heymrsalt/ipas-specialist-notes/)
+# iPAS資安工程師中級 | 防護實務衝刺班 | 證照筆記 | Ver.20261217 [![Hits](https://hits.sh/github.com/heymrsalt/ipas-specialist-notes.svg)](https://hits.sh/github.com/heymrsalt/ipas-specialist-notes/)
 > 此 repository 為 iPAS 資安工程師 中級證照筆記。\
 > 範圍將著重在【防護實務】並以【歷屆難題與解析】與【資安重要專有名詞】方式呈現。
 
-## 近期考試與報名截止日期
-> 考試日期 2026/04/11 (六)\
-> 報名截止 2026/03/10 (二)\
+## 2026 考試與報名截止日期 (供參考)
+> 2026 考試日期 第一次：2026/04/11 (六) 23:59 ; 第二次：115/08/22(六) 23:59\
+> 2026 報名截止 第一次：2026/03/10 (二) 23:59 ; 第二次：115/07/10(五) 23:59\
 > 報名資訊 https://ipd.nat.gov.tw/ipas/certification/ISE/exam-registration
 
 ## Authors
@@ -39,7 +39,8 @@ This work is licensed under a [Creative Commons Attribution-NonCommercial-NoDeri
 
 ## 版本更新
 > 筆記重大更新都會記錄於此。\
-> Ver.20250808 : **Added** 新增 114 年第 1 次【歷屆難題與解析】。\
+> Ver.20261217 : **Added** 新增 114-2、115-1、115-2 歷屆難題與解析】，**Updated** 更新 資安重要專有名詞、資安新聞、OWASP 2025。\
+> Ver.20250808 : **Added** 新增 114-1【歷屆難題與解析】。\
 > Ver.20250312 : **Added** 新增[【用資安新聞學資安名詞】](#用資安新聞學資安名詞)新章節 關注國內外大小資安事件 從中認識些資安名詞。\
 > Ver.20250216 : **Changed** 更換筆記 LICENSE
 
@@ -55,6 +56,9 @@ This work is licensed under a [Creative Commons Attribution-NonCommercial-NoDeri
 # 目錄
 - [【官方資訊】](#官方資訊)
 - [【歷屆難題與解析】](#歷屆難題與解析)
+  - [【115-2 中級 防護實務】](#115-2-中級-防護實務)
+  - [【115-1 中級 防護實務】](#115-1-中級-防護實務)
+  - [【114-2 中級 防護實務】](#114-2-中級-防護實務)
   - [【114-1 中級 防護實務】](#114-1-中級-防護實務)
   - [【113-2 中級 防護實務】](#113-2-中級-防護實務)
   - [【113-1 中級 防護實務】](#113-1-中級-防護實務)
@@ -74,11 +78,12 @@ This work is licensed under a [Creative Commons Attribution-NonCommercial-NoDeri
   - [【CVSS】](#CVSS)
   - [【SSDLC vs DevSecOps】](#SSDLC-vs-DevSecOps)
   - [【SQL injection 類型】](#SQL-injection-類型)
-  - [【待更新-中間人攻擊MITM】](#中間人攻擊MITM)
+  - [【中間人攻擊MITM】](#中間人攻擊MITM)
   - [【魚叉式網釣】](#魚叉式網釣)
   - [【0-day零時差漏洞】](#0-day零時差漏洞)
   - [【Other-days】](#Other-days)
-  - [【待更新-Credentials vs Certificates】](#Credentials-vs-Certificates)
+  - [【Credentials vs Certificates】](#Credentials-vs-Certificates)
+  - [【OWASP Top 10 2025 版補充】](#OWASP-Top-10-2025-版補充)
 - [【用資安新聞學資安名詞】](#用資安新聞學資安名詞)
 - [【Refer】](#Refer)
 
@@ -160,12 +165,261 @@ Refer : [iPAS數位課程平台入口網址](https://collegeplus.itri.org.tw)
 
 # 歷屆難題與解析
 
+- [【115-2 中級 防護實務】](#115-2-中級-防護實務)
+- [【115-1 中級 防護實務】](#115-1-中級-防護實務)
+- [【114-2 中級 防護實務】](#114-2-中級-防護實務)
 - [【114-1 中級 防護實務】](#114-1-中級-防護實務)
 - [【113-2 中級 防護實務】](#113-2-中級-防護實務)
 - [【113-1 中級 防護實務】](#113-1-中級-防護實務)
 - [【112-2 中級 防護實務】](#112-2-中級-防護實務)
 - [【112-1 中級 防護實務】](#112-1-中級-防護實務)
 - [【111 中級 防護實務】](#111-中級-防護實務)
+
+---
+</br>
+
+## 115-2 中級 防護實務
+
+### 115-2-Q3
+網站允許使用者修改識別碼查詢其他會員資料，卻沒有確認存取權限。應如何修補？\
+(A) 在伺服器端檢查目前使用者對該物件的存取權\
+(B) 定期進行滲透測試\
+(C) 部署 WAF\
+(D) 全面改成 MAC\
+\
+Ans : (A)\
+\
+原因如下：\
+IDOR（Insecure Direct Object Reference）在 API 安全也常稱 BOLA。登入成功不代表可以讀取其他人的資料；Authentication 不等於 Authorization。
+
+---
+</br>
+
+### 115-2-Q4
+應用程式接受 URL 參數，並由伺服器替使用者連線，下列敘述哪些正確？\
+(A) URL 讀取功能缺乏檢查可能產生 SSRF\
+(B) SSRF 無法探測內網 Port\
+(C) 可能涉及 file://、ftp://、gopher:// 等協定\
+(D) SSRF 無法存取 localhost\
+\
+Ans : 待核對官方複選答案\
+\
+原因如下：\
+SSRF 是誘使伺服器替攻擊者發出請求。協定是否可用取決於函式庫；防禦不能只過濾 Private IP，還要檢查 DNS 解析結果、Redirect 與 Egress。
+
+---
+</br>
+
+### 115-2-Q11
+某系統設定 MTD 8 小時、RTO 12 小時、RPO 4 小時，哪裡不合理？\
+(A) RTO 超過 MTD\
+(B) RPO 必須大於 RTO\
+(C) MTD 等於備份時間\
+(D) RTO 等於可接受資料損失\
+\
+Ans : (A)（技術判斷，待核對官方答案）\
+\
+原因如下：\
+MTD 是業務最大可容忍中斷時間；RTO 是目標恢復時間；RPO 是可容忍資料回復點。MTD 8 小時但 RTO 12 小時，代表恢復計畫超過業務容忍度。
+
+---
+</br>
+
+### 115-2-Q14
+收到 TLP:AMBER 威脅情資，應如何分享？\
+(A) 完全公開到網路\
+(B) 依來源限制分享給組織內及必要的客戶\
+(C) 任意轉寄所有合作夥伴\
+(D) 視為事件嚴重性最高\
+\
+Ans : (B)（技術判斷，待核對官方答案）\
+\
+原因如下：\
+TLP 是資訊分享限制，不是事件嚴重性。AMBER 與 AMBER+STRICT 不同；後者限制在接收者組織內。Refer : https://www.first.org/tlp/
+
+---
+</br>
+
+### 115-2-Q16
+OT 設備無法隨意更新舊版作業系統，哪些措施能降低風險？\
+(A) 依 Purdue Model 分段並使用 Industrial DMZ\
+(B) USB 存取管制與檢查\
+(C) 所有 PLC、HMI 直接連 Internet\
+(D) Passive OT Monitoring\
+\
+Ans : (A)(B)(D)（技術判斷，待核對官方答案）\
+\
+原因如下：\
+OT 的首要考量包含可用性；對不能承受主動掃描的設備，先以網路分段、媒體管制與被動監控降低攻擊面。
+
+---
+</br>
+
+### 115-2-Q22
+哪種 MFA 更適合抵抗 AiTM 反向代理釣魚？\
+(A) FIDO2 Security Key\
+(B) SMS OTP\
+(C) 一般 Push 確認\
+(D) 只用密碼\
+\
+Ans : (A)（技術判斷，待核對官方答案）\
+\
+原因如下：\
+FIDO2 / WebAuthn 透過 Origin / RP ID 綁定抵抗釣魚；SMS OTP 與一般 Push 仍可能被即時代理或誘導。平台 Passkey 也可以採用 FIDO2。
+
+---
+</br>
+
+### 115-2-Q23
+AI Agent 疑似遭 Prompt Injection 並存取機敏資料，應優先保留什麼？\
+(A) GPU 使用率\
+(B) 螢幕亮度\
+(C) 模型參數總數\
+(D) 使用者互動與工具呼叫紀錄\
+\
+Ans : (D)（技術判斷，待核對官方答案）\
+\
+原因如下：\
+應保留使用者請求、被檢索文件來源、Tool Call 參數與結果、資料存取與 Audit Log；但保存紀錄本身也需遵守機敏資料保護政策。
+
+---
+</br>
+
+### 115-2-Q35
+哪種線索較直接支持可疑程序注入？\
+(A) Windows Event ID 7045\
+(B) netscan 網路連線\
+(C) pslist 程序清單\
+(D) malfind 找到可疑可執行記憶體區段\
+\
+Ans : (D)（技術判斷，待核對官方答案）\
+\
+原因如下：\
+malfind 可協助找可疑記憶體區段；但 RWX 本身不等於惡意，還需要 VAD、記憶體內容與其他證據交叉驗證。
+
+---
+</br>
+
+## 115-1 中級 防護實務
+
+### 115-1-Q1
+哪個工具能分析 Windows AD 帳號、群組、權限與潛在攻擊路徑？\
+(A) BloodHound\
+(B) Snort\
+(C) OpenVAS\
+(D) Nmap\
+\
+Ans : (A)\
+\
+原因如下：\
+BloodHound 用 Graph 呈現 AD 關係與 Attack Path，不是一般 CVE Scanner。
+
+---
+</br>
+
+### 115-1-Q2
+哪項屬於 MITRE ATT&CK 的 Credential Access？\
+(A) Data from Local System\
+(B) External Remote Services\
+(C) Clear Windows Event Logs\
+(D) OS Credential Dumping（T1003）\
+\
+Ans : (D)\
+\
+原因如下：\
+OS Credential Dumping 是從作業系統取得密碼雜湊等認證資料；Data from Local System 屬 Collection。
+
+---
+</br>
+
+### 115-1-Q3
+下列哪個 APT 敘述最不適切？\
+(A) 可能針對特定目標\
+(B) 整個攻擊週期不超過 24 小時\
+(C) 可能使用多種技術\
+(D) 可能持續存取目標\
+\
+Ans : (B)\
+\
+原因如下：\
+APT 的 Persistent 指持續性與目標導向，不代表每次都一定持續數月，也不會限定 24 小時內完成。
+
+---
+</br>
+
+## 114-2 中級 防護實務
+
+### 114-2-Q2
+下列何者是錯誤的 SSRF 防禦觀念？\
+(A) 可被用來探測內網服務\
+(B) 特定情況可能讀取 file://\
+(C) 只用 Regex 過濾 RFC1918 IP 就安全\
+(D) 部分情境可能存取其他協定\
+\
+Ans : (C)（待核對官方題目及答案）\
+\
+原因如下：\
+只看 URL 字串不等於檢查真正連線目的地。還有 DNS Rebinding、Redirect、IPv6、Loopback 與 Link-local 等情境。
+
+---
+</br>
+
+### 114-2-Q4
+哪些措施適合降低 SQL Injection 與 XSS？\
+(A) Parameterized Query\
+(B) Content Security Policy\
+(C) 依輸出情境做 Output Encoding\
+(D) 為了效能只使用 HTTP\
+\
+Ans : (A)(B)(C)（公開題庫參考答案）\
+\
+原因如下：\
+Prepared Statement 是 SQLi 核心防護；CSP 是輔助降低 XSS 影響；Output Encoding 要依 HTML、URL、JS 等情境使用。
+
+---
+</br>
+
+### 114-2-Q8
+要掃描 TCP 3306 並偵測服務版本，哪些指令符合需求？\
+(A) nmap -sV -p 3306 target\
+(B) nmap -O -p 1-65535 target\
+(C) nmap -sS -T5 target\
+(D) nmap -sV -p 3306 --script mysql-info target\
+\
+Ans : (A)(D)（公開題庫參考答案）\
+\
+原因如下：\
+-sV 是 Service Version Detection；-O 是 OS Detection；-p 指定 Port。
+
+---
+</br>
+
+### 114-2-Q9
+哪個框架包含 Govern、Identify、Protect、Detect、Respond、Recover 六大功能？\
+(A) ISO 27001\
+(B) NIST CSF 1.1\
+(C) NIST CSF 2.0\
+(D) OWASP Top 10\
+\
+Ans : (C)\
+\
+原因如下：\
+CSF 2.0 加入 Govern。舊題若採 1.1，五大功能的敘述未必錯，注意命題版本。
+
+---
+</br>
+
+### 114-2-Q10
+EDR 偵測到疑似 Cobalt Strike Beacon，如何兼顧遏制與保全證據？\
+(A) 直接關機\
+(B) 直接重灌\
+(C) 隔離端點並依 SOP 保全記憶體與磁碟證據\
+(D) 只做全碟掃描\
+\
+Ans : (C)（公開題庫參考答案）\
+\
+原因如下：\
+直接重灌可能破壞鑑識證據；隔離與記憶體擷取的順序仍需依現場風險與事件應變 SOP 決定。
 
 ---
 </br>
@@ -964,11 +1218,12 @@ Ans : (C)\
 - [【CVSS】](#CVSS)
 - [【SSDLC vs DevSecOps】](#SSDLC-vs-DevSecOps)
 - [【SQL injection 類型】](#SQL-injection-類型)
-- [【待更新-中間人攻擊MITM】](#中間人攻擊MITM)
+- [【中間人攻擊MITM】](#中間人攻擊MITM)
 - [【魚叉式網釣】](#魚叉式網釣)
 - [【0-day零時差漏洞】](#0-day零時差漏洞)
 - [【Other-days】](#Other-days)
 - [【Credentials vs Certificates】](#Credentials-vs-Certificates)
+- [【OWASP Top 10 2025 版補充】](#OWASP-Top-10-2025-版補充)
 
 </br>
 
@@ -1568,6 +1823,34 @@ A: 這個經典的 SQL Injection Payload 是屬於 In-band 的類型<br>
 ## 中間人攻擊MITM
 > MIMT = Man In The Middle
 
+中間人攻擊（Man-in-the-Middle, MITM）是攻擊者介入原本兩方的通訊，可能攔截、轉送或竄改資料。\
+\
+常見方式：ARP Spoofing、Evil Twin、DNS Spoofing、AiTM Phishing。\
+MITM 是較傳統名稱；AiTM（Adversary-in-the-Middle）常見於反向代理釣魚、Session Cookie 竊取的討論。\
+正常的 TLS 憑證驗證能有效降低攔截與竄改風險，但使用者被誘導到有合法 TLS 憑證的假網域，仍可能受害。\
+一般 SMS OTP 或 Push MFA 不保證能擋 AiTM；FIDO2 / WebAuthn 有 Origin / RP ID 綁定機制。
+
+Refer : https://attack.mitre.org/techniques/T1557/
+
+### MITM 與 AiTM 有差嗎？
+- MITM：較傳統的名稱，強調攻擊者站在通訊中間。
+- AiTM（Adversary-in-the-Middle）：近年常見的用語，尤其會用於反向代理釣魚與登入階段的 Session Token / Cookie 竊取。
+
+常見情境：
+1. **ARP Spoofing**：在同一區域網路中誘導設備將流量送往攻擊者。
+2. **Evil Twin**：架設看起來像合法 Wi-Fi 的假基地台。
+3. **DNS Spoofing**：讓使用者連往非預期的網站。
+4. **AiTM Phishing**：使用者在代理頁面完成登入與 MFA 後，攻擊者可能取得已驗證的 Session Cookie。
+
+### HTTPS 不是可以擋 MITM 嗎？
+
+正常的 TLS 憑證驗證與加密可以有效降低流量被攔截或竄改的風險。但如果使用者忽略憑證警告、裝了不受信任的根憑證，或被誘導到合法憑證的釣魚代理網域，仍可能受害。
+
+**重點：一般 MFA 並不代表一定能擋 AiTM。** FIDO2 / WebAuthn 的 Origin 綁定機制，能有效降低此類反向代理釣魚的風險。
+
+Refer : https://attack.mitre.org/techniques/T1557/  
+Refer : https://www.cisa.gov/resources-tools/resources/implementing-phishing-resistant-mfa
+
 ---
 </br>
 
@@ -1653,10 +1936,62 @@ N-day 漏洞代表漏洞已經在公開後持續存在 N 天，攻擊者可能�
 ---
 </br>
 
+## Credentials vs Certificates
+
+中文都常翻「憑證」，但這兩個英文指的不是同一件事。\
+\
+Credentials：我更喜歡叫它「**憑據**」！泛指驗證身分或取得存取權的資料，例如密碼、API Key、Access Token、Kerberos Ticket。\
+Certificates：通常指 X.509 數位憑證，包含主體、公鑰、效期、簽發者與數位簽章，用於把**公鑰與身分或名稱綁定**。也可以是**證書的英文**。\
+\
+舉例：帳密登入網站，帳密是 Credentials；瀏覽器驗證 HTTPS 網站時，網站出示的是 Certificate。\
+採 mTLS 時，Client Certificate 搭配私鑰也能成為認證機制的一部分。\
+
+```diff
+! Credentials 不等於 Certificates。
+! Certificate 通常包含公鑰，不能把 Certificate 當成 Private Key。
+```
+
+*特別提醒：MITRE ATT&CK 的 Credential Access 翻成「憑證存取」，不代表攻擊者只是在偷 X.509 Certificates。*
+
+Refer : https://www.rfc-editor.org/rfc/rfc5280  
+Refer : https://attack.mitre.org/tactics/TA0006/
+
+---
+</br>
+
+## OWASP Top 10 2025 版補充
+
+| 編號 | 類別 |
+|---|---|
+| A01 | Broken Access Control |
+| A02 | Security Misconfiguration |
+| A03 | Software Supply Chain Failures |
+| A04 | Cryptographic Failures |
+| A05 | Injection |
+| A06 | Insecure Design |
+| A07 | Authentication Failures |
+| A08 | Software or Data Integrity Failures |
+| A09 | Security Logging and Alerting Failures |
+| A10 | Mishandling of Exceptional Conditions |
+
+特別注意三個地方：
+
+1. **SSRF**：2021 版單獨列為 A10，2025 版已併入 A01 Broken Access Control。
+2. **Software Supply Chain Failures**：2025 版 A03，不只是套件有沒有 CVE，也包含 Dependency、Build Pipeline、Distribution 等供應鏈風險。
+3. **Mishandling of Exceptional Conditions**：2025 版 A10，關注錯誤處理、異常狀態及 Fail-open 等問題。
+
+*考古題的答案要看命題當時採用的版本；準備新年度考試時，則應同時知道新版分類。*
+
+Refer : https://top10.owasp.org/2025/
+
+---
+</br>
+
 # 用資安新聞學資安名詞
 
 - [【馬偕醫院遭勒索軟體攻擊事件】](#馬偕醫院遭勒索軟體攻擊事件)
 - [【Windows使用者介面零時差漏洞】](#Windows使用者介面零時差漏洞)
+- [【2025 npm ShaiHulud 供應鏈攻擊】](#2025-npm-ShaiHulud-供應鏈攻擊)
 
 ---
 </br>
@@ -1852,6 +2187,38 @@ MD5 是一種加密雜湊演算法，可用於生成檔案的唯一摘要值（�
 這代表著 MD5 的設計中存在缺陷，不再適合作為安全的加密雜湊演算法，尤其在需要防範惡意攻擊的情境下
 
 Refer : https://hoploninfosec.com/windows-ui-vulnerability-exploited/
+
+---
+</br>
+
+## 2025 npm ShaiHulud 供應鏈攻擊
+> 不是你寫的程式有漏洞，也可能是依賴套件被下毒
+
+2025 年 09/23 CISA 公告 npm 生態系發生大規模供應鏈攻擊，Shai-Hulud 蠕蟲影響超過 500 個套件。攻擊者取得開發者憑據後，利用套件發佈流程把惡意內容傳播到更多相依套件。問題不一定出在你自己寫的程式，而可能是正常安裝的依賴套件被污染。\
+\
+這則新聞可以認識幾個名詞：
+- **Software Supply Chain Attack**：攻擊軟體交付鏈上的可信任環節。
+- **Dependency / Transitive Dependency**：直接與間接相依套件。
+- **Credential Theft**：竊取 GitHub PAT、npm Token、雲端 API Key 等。
+- **Credential Rotation**：懷疑外洩後撤銷與更換金鑰。
+
+*只掃描 CVE 不夠，還要檢查套件來源、版本、發佈權限、CI/CD Secrets。SBOM 也能幫忙確認受影響的元件，但 SBOM 本身不會阻止惡意套件執行。*
+
+Refer : https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem
+
+### 2025 SharePoint ToolShell：Exploit Chain
+
+2025/08/06，CISA 發布 Microsoft SharePoint 相關惡意程式分析報告，說明攻擊者如何串接 SharePoint 弱點取得未授權存取，並使用 Web Shell、竊取加密金鑰等方式擴大影響。
+
+這則新聞可以學到：
+- **Exploit Chain**：把兩個或更多弱點串接起來達成攻擊目的。
+- **RCE（Remote Code Execution）**：遠端程式碼執行。
+- **Web Shell**：放在網站伺服器上的惡意控制介面或程式。
+- **IOC（Indicator of Compromise）**：協助調查入侵的跡證，例如可疑檔案、Hash、網路連線等。
+
+*不要以為修掉入口漏洞就等於清除入侵。若攻擊者已留下 Web Shell 或竊取 Machine Key，還需要調查持續存取的可能性。*
+
+Refer : https://www.cisa.gov/news-events/alerts/2025/08/06/cisa-releases-malware-analysis-report-associated-microsoft-sharepoint-vulnerabilities
 
 ---
 </br>
