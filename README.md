@@ -180,130 +180,72 @@ Refer : [iPAS數位課程平台入口網址](https://collegeplus.itri.org.tw)
 
 ## 115-2 中級 防護實務
 
-### 115-2-Q3
-網站允許使用者修改識別碼查詢其他會員資料，卻沒有確認存取權限。應如何修補？\
-(A) 在伺服器端檢查目前使用者對該物件的存取權\
-(B) 定期進行滲透測試\
-(C) 部署 WAF\
-(D) 全面改成 MAC\
-\
-Ans : (A)\
-\
-原因如下：\
-IDOR（Insecure Direct Object Reference）在 API 安全也常稱 BOLA。登入成功不代表可以讀取其他人的資料；Authentication 不等於 Authorization。
-
----
-</br>
+- [【Q4】](#115-2-Q4)
+- [【Q23】](#115-2-Q23)
 
 ### 115-2-Q4
-應用程式接受 URL 參數，並由伺服器替使用者連線，下列敘述哪些正確？\
-(A) URL 讀取功能缺乏檢查可能產生 SSRF\
-(B) SSRF 無法探測內網 Port\
-(C) 可能涉及 file://、ftp://、gopher:// 等協定\
-(D) SSRF 無法存取 localhost\
+【複選】關於伺服器偽造請求（Server-Side Request Forgery，SSRF）的描述，下列哪些選項較為正確？\
+(A) 此類弱點通常發生在跳轉網址或讀取特定網址圖片的參數沒有過濾內容，導致被攻擊者利用\
+(B) 此類弱點無法用於掃描內網其他伺服器的port，所以危害很小\
+(C) 此類弱點可以用來讀取其他URL協議，例如file://、ftp://、gopher://\
+(D) 此類弱點無法用來掃描127.0.0.1或localhost\
 \
-Ans : 待核對官方複選答案\
-\
-原因如下：\
-SSRF 是誘使伺服器替攻擊者發出請求。協定是否可用取決於函式庫；防禦不能只過濾 Private IP，還要檢查 DNS 解析結果、Redirect 與 Egress。
-
----
-</br>
-
-### 115-2-Q11
-某系統設定 MTD 8 小時、RTO 12 小時、RPO 4 小時，哪裡不合理？\
-(A) RTO 超過 MTD\
-(B) RPO 必須大於 RTO\
-(C) MTD 等於備份時間\
-(D) RTO 等於可接受資料損失\
-\
-Ans : (A)（技術判斷，待核對官方答案）\
+Ans : (A)(C)\
 \
 原因如下：\
-MTD 是業務最大可容忍中斷時間；RTO 是目標恢復時間；RPO 是可容忍資料回復點。MTD 8 小時但 RTO 12 小時，代表恢復計畫超過業務容忍度。
+SSRF 的核心是攻擊者誘使伺服器代替自己發送請求，藉此存取原本無法直接連線的內部資源。\
+(A) 正確。當應用程式允許使用者指定 URL，卻沒有適當驗證目的地時，就可能產生 SSRF。\
+(B) 錯誤。SSRF 可能被用來探測內網 Port 或服務。\
+(C) 正確。部分函式庫支援 file://、ftp://、gopher:// 等協定，可能因此擴大攻擊範圍。\
+(D) 錯誤。127.0.0.1 與 localhost 正是 SSRF 常見的攻擊目標。\
+! SSRF 不是攻擊者直接連進內網，而是讓伺服器替攻擊者連線。\
+! 只過濾 Private IP 並不足以完整防禦 SSRF。\
 
----
-</br>
-
-### 115-2-Q14
-收到 TLP:AMBER 威脅情資，應如何分享？\
-(A) 完全公開到網路\
-(B) 依來源限制分享給組織內及必要的客戶\
-(C) 任意轉寄所有合作夥伴\
-(D) 視為事件嚴重性最高\
-\
-Ans : (B)（技術判斷，待核對官方答案）\
-\
-原因如下：\
-TLP 是資訊分享限制，不是事件嚴重性。AMBER 與 AMBER+STRICT 不同；後者限制在接收者組織內。Refer : https://www.first.org/tlp/
-
----
-</br>
-
-### 115-2-Q16
-OT 設備無法隨意更新舊版作業系統，哪些措施能降低風險？\
-(A) 依 Purdue Model 分段並使用 Industrial DMZ\
-(B) USB 存取管制與檢查\
-(C) 所有 PLC、HMI 直接連 Internet\
-(D) Passive OT Monitoring\
-\
-Ans : (A)(B)(D)（技術判斷，待核對官方答案）\
-\
-原因如下：\
-OT 的首要考量包含可用性；對不能承受主動掃描的設備，先以網路分段、媒體管制與被動監控降低攻擊面。
-
----
-</br>
-
-### 115-2-Q22
-哪種 MFA 更適合抵抗 AiTM 反向代理釣魚？\
-(A) FIDO2 Security Key\
-(B) SMS OTP\
-(C) 一般 Push 確認\
-(D) 只用密碼\
-\
-Ans : (A)（技術判斷，待核對官方答案）\
-\
-原因如下：\
-FIDO2 / WebAuthn 透過 Origin / RP ID 綁定抵抗釣魚；SMS OTP 與一般 Push 仍可能被即時代理或誘導。平台 Passkey 也可以採用 FIDO2。
+Refer : https://owasp.org/www-community/attacks/Server_Side_Request_Forgery
 
 ---
 </br>
 
 ### 115-2-Q23
-AI Agent 疑似遭 Prompt Injection 並存取機敏資料，應優先保留什麼？\
-(A) GPU 使用率\
-(B) 螢幕亮度\
-(C) 模型參數總數\
-(D) 使用者互動與工具呼叫紀錄\
+某企業導入AI Agent協助員工查詢內部文件及執行工作流程。某日發現AI Agent遭受Prompt Injection攻擊，導致機敏資訊被存取。資安團隊準備進行事件調查，以釐清攻擊過程及資料外洩範圍。若要提出相關告訴，應優先保存下列哪一項紀錄？\
+(A) AI模型推論延遲與GPU使用率監控紀錄\
+(B) 同一使用者短時間內多次觸發Prompt Injection防護規則之紀錄\
+(C) 輸入內容安全檢查（Input Guardrail）所產生的策略違規事件紀錄\
+(D) 使用者與AI Agent的互動紀錄及工具呼叫紀錄\
 \
-Ans : (D)（技術判斷，待核對官方答案）\
-\
-原因如下：\
-應保留使用者請求、被檢索文件來源、Tool Call 參數與結果、資料存取與 Audit Log；但保存紀錄本身也需遵守機敏資料保護政策。
-
----
-</br>
-
-### 115-2-Q35
-哪種線索較直接支持可疑程序注入？\
-(A) Windows Event ID 7045\
-(B) netscan 網路連線\
-(C) pslist 程序清單\
-(D) malfind 找到可疑可執行記憶體區段\
-\
-Ans : (D)（技術判斷，待核對官方答案）\
+Ans : (D)\
 \
 原因如下：\
-malfind 可協助找可疑記憶體區段；但 RWX 本身不等於惡意，還需要 VAD、記憶體內容與其他證據交叉驗證。
+這題不只是考 Prompt Injection，而是在考 AI Agent 發生資安事件後，應該保留哪些鑑識證據。\
+AI Agent 與一般 Chatbot 最大的差異之一，是 Agent 可能具有呼叫工具、讀取文件或操作系統的能力。\
+因此事件發生後，需要確認：\
+1)使用者輸入了什麼 Prompt。\
+2)Agent 讀取了哪些外部資料。\
+3)Agent 呼叫了哪些 Tool / API。\
+4)是否存取或外洩機敏資訊。\
+
+(A) GPU 使用率無法還原攻擊流程。\
+(B)(C) 可以作為輔助證據，但不一定能完整呈現 Agent 實際執行的操作。\
+(D) 最能協助還原攻擊過程與資料存取範圍。\
+! AI Agent 的鑑識不能只看 Prompt。
+! Tool Call、API 存取及執行結果同樣重要。
 
 ---
 </br>
 
 ## 115-1 中級 防護實務
 
+- [【Q1】](#115-1-Q1)
+- [【Q2】](#115-1-Q2)
+- [【Q3】](#115-1-Q3)
+- [【Q9】](#115-1-Q9)
+- [【Q10】](#115-1-Q10)
+- [【Q11】](#115-1-Q11)
+- [【Q14】](#115-1-Q14)
+- [【Q36】](#115-1-Q36)
+
 ### 115-1-Q1
-哪個工具能分析 Windows AD 帳號、群組、權限與潛在攻擊路徑？\
+下列何項工具可以用來盤點Windows Server Active Directory（AD）的關連性及權限設定，發現 AD 的潛在威脅，既可被紅隊成員拿來規劃內網檢測方向，也可以被藍隊成員用來規劃AD資安強化措施？\
 (A) BloodHound\
 (B) Snort\
 (C) OpenVAS\
@@ -312,32 +254,32 @@ malfind 可協助找可疑記憶體區段；但 RWX 本身不等於惡意，還�
 Ans : (A)\
 \
 原因如下：\
-BloodHound 用 Graph 呈現 AD 關係與 Attack Path，不是一般 CVE Scanner。
+BloodHound 將 AD 使用者、群組、ACL、信任關係轉成 Graph，用於 Attack Path 分析；Snort 偏網路偵測、OpenVAS 偏弱點掃描、Nmap 偏主機與服務探測。
 
 ---
 </br>
 
 ### 115-1-Q2
-哪項屬於 MITRE ATT&CK 的 Credential Access？\
-(A) Data from Local System\
-(B) External Remote Services\
-(C) Clear Windows Event Logs\
-(D) OS Credential Dumping（T1003）\
+下列何項屬於MITRE ATT&CK中的憑證存取（Credential Access）戰術（Tactic）？\
+(A) 從本機系統蒐集資料（Data from Local System）\
+(B) 外部遠端服務使用（External Remote Services）\
+(C) 清除 Windows 事件記錄（Clear Windows Event Logs）\
+(D) 作業系統憑證傾印（OS Credential Dumping）\
 \
 Ans : (D)\
 \
 原因如下：\
-OS Credential Dumping 是從作業系統取得密碼雜湊等認證資料；Data from Local System 屬 Collection。
+OS Credential Dumping（T1003）屬 Credential Access；Data from Local System 是 Collection。
 
 ---
 </br>
 
 ### 115-1-Q3
-下列哪個 APT 敘述最不適切？\
-(A) 可能針對特定目標\
-(B) 整個攻擊週期不超過 24 小時\
-(C) 可能使用多種技術\
-(D) 可能持續存取目標\
+駭客為了追求最大利益，將亂槍打鳥的隨機攻擊轉換成目標式攻擊，進階持續性威脅（Advanced Persistent Threats，APT）即是最難防禦的目標式攻擊。關於 APT 攻擊的敘述，下列何者最「不」適切？\
+(A) APT 攻擊常透過社交工程結合零時差（Zero-day）漏洞取得初始入侵點\
+(B) APT 行動通常僅在短時間內完成，整個攻擊週期不會超過24小時\
+(C) 攻擊者會建立多條指揮控制（C2）通道，以降低被完全阻斷的風險\
+(D) APT 攻擊往往伴隨嚴謹的情報蒐集與量身訂做的惡意程式，以提高成功率\
 \
 Ans : (B)\
 \
@@ -347,22 +289,100 @@ APT 的 Persistent 指持續性與目標導向，不代表每次都一定持續�
 ---
 </br>
 
-## 114-2 中級 防護實務
-
-### 114-2-Q2
-下列何者是錯誤的 SSRF 防禦觀念？\
-(A) 可被用來探測內網服務\
-(B) 特定情況可能讀取 file://\
-(C) 只用 Regex 過濾 RFC1918 IP 就安全\
-(D) 部分情境可能存取其他協定\
+### 115-1-Q9
+針對目前時下常見的資安技術與產品中，下列何項描述較「不」正確\
+(A) Breach and Attack Simulation（BAS）主要是用高頻率且大量的攻擊方式來檢驗企業當下的防禦機制是否有效\
+(B) External Attack Surface Management（EASM）主要是用來查核企業暴露於網路上的數位資產有哪些，例如對外開放的 port、企業持有的網域名稱、企業外洩的帳號密碼等等\
+(C) Security Information and Event Management（SIEM）僅用來蒐集外部常見的攻擊情資，例如其他國家或企業的攻擊事件，或是暗網上的攻擊行動預告文章，以便發現潛在的資安威脅，然後再來檢視企業是否即將面臨類似的攻擊\
+(D) Endpoint Detection and Response（EDR）主要是透過分析端點的日誌和行為，來發現甚至阻斷攻擊者的行動\
 \
-Ans : (C)（待核對官方題目及答案）\
+Ans : (C)\
 \
 原因如下：\
-只看 URL 字串不等於檢查真正連線目的地。還有 DNS Rebinding、Redirect、IPv6、Loopback 與 Link-local 等情境。
+SIEM 的核心是集中日誌與事件關聯分析，可以整合外部情資，但不等於 Threat Intelligence Platform。
 
 ---
 </br>
+
+### 115-1-Q10
+在導入零信任架構的微分段（Micro-segmentation）時，若目標是最大限度降低橫向移動（Lateral Movement）風險，下列何項做法最為有效？\
+(A) 透過虛擬區域網路將子網路進行邏輯切割\
+(B) 在工作負載層實施「基於身分的動態安全群組」並預設拒絕（Default-deny）所有跨段流量\
+(C) 僅於核心交換器設定網路存取控制列表（Access Control List, ACL）\
+(D) 使用傳統邊界防火牆將內、外網物理隔離\
+\
+Ans : (B)\
+\
+原因如下：\
+微分段重點是工作負載間的細粒度存取控制；同網段不代表互相信任。
+
+---
+</br>
+
+### 115-1-Q11
+備份是目前公司營運的基本要求，其中我們在評估，還原至最接近災難發生的時間點時，依據美國國家標準技術研究院（NIST）特別出版品800-34（SP 800-34）中的相關規定應該參考下列何項指標？\
+(A) 復原時間目標（Recovery Time Objective，RTO）\
+(B) 復原點目標（Recovery Point Objective，RPO）\
+(C) 作業重建時間（Work Recovery Time，WRT）\
+(D) 最大可容忍停機時間（Max Tolerable Downtime，MTD）\
+\
+Ans : (B)\
+\
+原因如下：\
+RPO 是可接受的資料損失時間範圍；RTO 是恢復服務的目標時間。
+
+![Untitled](Appendix-img/RPO_RTO_WRT_MTD.png) <br>
+▲ Fig.RPO_RTO_WRT_MTD
+
+---
+</br>
+
+### 115-1-Q14
+企業採用AWS 與Azure混合雲架構。經查發現多起因開發人員錯誤設定S3儲存桶權限導致資料外洩的事件。為持續監控並自動修正此類配置錯誤，下列何種解決方案最為適切？\
+(A) 導入雲端安全態勢管理（CSPM）工具\
+(B) 部署網頁應用程式防火牆（WAF）\
+(C) 全面升級端點防護軟體（EPP）至最新版\
+(D) 在雲端虛擬機安裝入侵防禦系統（IPS）\
+\
+Ans : (A)\
+\
+原因如下：\
+CSPM 針對雲端控制平面與資源設定進行檢查、政策評估及可能的自動修正。
+
+---
+</br>
+
+【題組4】情境如下
+```
+某企業進行 Web 應用程式滲透測試，測試人員以一般使用者帳號登入後，發現可透過修改 API 參數存取其他使用者的訂單資料。以下為測試時攔截到的部分請求內容：
+GET /api/order/detail?orderId=10025 HTTP/1.1
+Host: securityshop.csf.org.tw
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWNoIilyMDI1MTIzMClslm5hbWUiO iJpUEFTIFNlY3VyaXR5EVuZ2luZWVylmIYWREaW4iOnRydWUsImlhdCI6MzE0MTU5MjY1M30.YPEZ_8lwWcOyTdsZFnSu7dTKA0xsz-p1U5zRN3yRfQQ
+```
+
+### 115-1-Q36
+【題組4】情境如附圖所示。關於測試人員在 HTTP Header 中看到的 Authorization 內容，下列哪些描述是正確的？（複選）\
+(A) 會使用 HS256（HMAC with SHA-256）來驗證 token 內容\
+(B) 會使用 Base64 進行編碼\
+(C) 會使用 RS256（RSA with SHA-256）來驗證 token 內容\
+(D) 如果使用 alg: none 代表不指定演算法，預設採用最高層級的驗證方式\
+\
+Ans : (A)(B)\
+\
+原因如下：\
+JWT 設計上因方便在 HTTP 環境上使用會使用 base64, json 等編碼。且還會使用 RS256, HS256, HMAC with SHA-256 等方式進行驗證。\
+而此 JWT Header 的 alg 是 HS256，因此與 (C) RS256 不能同時成立。\
+Base64URL 是編碼，不是加密 這邊敘述正確 ；HS256 是 HMAC 簽章演算法，不是對稱加密。
+
+---
+</br>
+
+## 114-2 中級 防護實務
+
+- [【Q4】](#114-2-Q4)
+- [【Q8】](#114-2-Q8)
+- [【Q9】](#114-2-Q9)
+- [【Q10】](#114-2-Q10)
 
 ### 114-2-Q4
 哪些措施適合降低 SQL Injection 與 XSS？\
@@ -371,7 +391,7 @@ Ans : (C)（待核對官方題目及答案）\
 (C) 依輸出情境做 Output Encoding\
 (D) 為了效能只使用 HTTP\
 \
-Ans : (A)(B)(C)（公開題庫參考答案）\
+Ans : (A)(B)(C)\
 \
 原因如下：\
 Prepared Statement 是 SQLi 核心防護；CSP 是輔助降低 XSS 影響；Output Encoding 要依 HTML、URL、JS 等情境使用。
@@ -386,7 +406,7 @@ Prepared Statement 是 SQLi 核心防護；CSP 是輔助降低 XSS 影響；Outp
 (C) nmap -sS -T5 target\
 (D) nmap -sV -p 3306 --script mysql-info target\
 \
-Ans : (A)(D)（公開題庫參考答案）\
+Ans : (A)(D)\
 \
 原因如下：\
 -sV 是 Service Version Detection；-O 是 OS Detection；-p 指定 Port。
@@ -416,7 +436,7 @@ EDR 偵測到疑似 Cobalt Strike Beacon，如何兼顧遏制與保全證據？\
 (C) 隔離端點並依 SOP 保全記憶體與磁碟證據\
 (D) 只做全碟掃描\
 \
-Ans : (C)（公開題庫參考答案）\
+Ans : (C)\
 \
 原因如下：\
 直接重灌可能破壞鑑識證據；隔離與記憶體擷取的順序仍需依現場風險與事件應變 SOP 決定。
